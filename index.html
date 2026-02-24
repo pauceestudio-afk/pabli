@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz cumple Pabliii</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#0e1512;
+    font-family: 'Segoe UI', sans-serif;
+    overflow:hidden;
+}
+
+.card{
+    width:90%;
+    max-width:380px;
+    height:520px;
+    border-radius:30px;
+    background:linear-gradient(160deg,#1b2a23,#2f3e36);
+    box-shadow:0 25px 60px rgba(0,0,0,0.6);
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:30px;
+    color:#dad7cd;
+    transition:all 0.8s ease;
+}
+
+.text{
+    font-size:2rem;
+    line-height:1.3;
+    opacity:0;
+    transform:translateY(20px);
+    animation:fadeUp 1.5s forwards;
+}
+
+@keyframes fadeUp{
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.button{
+    position:absolute;
+    bottom:40px;
+    font-size:0.9rem;
+    letter-spacing:2px;
+    opacity:0.5;
+}
+
+.confetti{
+    position:absolute;
+    width:6px;
+    height:6px;
+    top:-10px;
+    animation:fall linear infinite;
+    opacity:0.5;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(600px) rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <div class="text" id="text">
+        ¡Feliz cumple Pabliii! 💚
+    </div>
+    <div class="button">
+        TOCÁ PARA CONTINUAR
+    </div>
+</div>
+
+<audio id="music">
+  <source src="https://www2.cs.uic.edu/~i101/SoundFiles/HappyBirthday.mid">
+</audio>
+
+<script>
+let step = 1;
+const card = document.getElementById("card");
+const text = document.getElementById("text");
+
+card.addEventListener("click", function(){
+
+    if(step === 1){
+        text.innerHTML = "Te queremos mucho Perri <3";
+        text.style.animation = "none";
+        void text.offsetWidth;
+        text.style.animation = "fadeUp 1.5s forwards";
+        document.querySelector(".button").style.display="none";
+        document.getElementById("music").play();
+        step = 2;
+    }
+
+});
+
+function createConfetti(){
+    const confetti = document.createElement("div");
+    confetti.classList.add("confetti");
+
+    const colors = ["#a3b18a","#588157","#3a5a40","#dad7cd"];
+    confetti.style.left = Math.random()*100 + "%";
+    confetti.style.background = colors[Math.floor(Math.random()*4)];
+    confetti.style.animationDuration = (Math.random()*4+3)+"s";
+
+    card.appendChild(confetti);
+
+    setTimeout(()=>confetti.remove(),7000);
+}
+
+setInterval(createConfetti,350);
+</script>
+
+</body>
+</html>
